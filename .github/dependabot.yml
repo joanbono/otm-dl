@@ -1,0 +1,86 @@
+# Dependabot configuration for otm-dl
+# Automatically checks for dependency updates and security vulnerabilities
+
+version: 2
+
+# Enable GitHub Actions Dependabot (optional - if you add CI/CD workflows)
+# updates:
+#   - package-ecosystem: "github-actions"
+#     directory: "/"
+#     schedule:
+#       interval: "weekly"
+#       day: "monday"
+#       time: "09:00"
+#     open-pull-requests-limit: 5
+#     labels:
+#       - "dependencies"
+#       - "github-actions"
+
+# Go modules dependency updates
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "weekly"      # Check weekly (options: daily, weekly, monthly)
+      day: "monday"           # Run on Mondays
+      time: "09:00"           # At 9 AM UTC
+      timezone: "Europe/Paris"
+    
+    # Pull request settings
+    open-pull-requests-limit: 10  # Max concurrent PRs
+    
+    # Commit message customization
+    commit-message:
+      prefix: "deps"
+      prefix-development: "deps-dev"
+      include: "scope"
+    
+    # PR labels
+    labels:
+      - "dependencies"
+      - "go"
+      - "security"
+    
+    # Reviewers (optional - add your GitHub usernames)
+    reviewers:
+      - "joanbono"
+    
+    # Assignees (optional)
+    assignees:
+       - "joanbono"
+    
+    # Milestone (optional)
+    # milestone: 1
+    
+    # Group updates together
+    groups:
+      # Group all Go dependencies into one PR
+      go-dependencies:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      
+      # Separate major version updates
+      major-updates:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+    
+    # Allow specific dependencies (whitelist)
+    allow:
+      - dependency-type: "direct"     # Only direct dependencies
+      - dependency-type: "indirect"   # Also check indirect dependencies
+    
+    # Ignore specific dependencies (if needed)
+    # ignore:
+    #   - dependency-name: "github.com/some/package"
+    #     versions: ["1.x"]
+    
+    # Version constraints
+    versioning-strategy: "increase"  # Options: increase, increase-if-necessary, lockfile-only, widen, auto
+    
+    # Target branch (default is the repository's default branch)
+    target-branch: "main"
